@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Resume — Venkata Sai Jitin Koppolu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root { --bg:#0a0a0f; --border:#1e1e2e; --accent:#7fffd4; --text:#e8e8f0; --muted:#6b6b80; }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;min-height:100vh;display:flex;flex-direction:column}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 40px;border-bottom:1px solid var(--border)}
+    .logo{font-family:'Syne',sans-serif;font-weight:800;color:var(--accent);text-decoration:none;font-size:1.1rem}
+    .title{font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{padding:10px 22px;border-radius:4px;font-size:.78rem;letter-spacing:.05em;text-decoration:none;border:1px solid var(--accent);transition:all .2s}
+    .btn-primary{background:var(--accent);color:#0a0a0f;font-weight:500}
+    .btn-primary:hover{background:transparent;color:var(--accent)}
+    .btn-outline{background:transparent;color:var(--text);border-color:var(--border)}
+    .btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+    main{flex:1;display:flex;flex-direction:column;align-items:center;padding:24px 16px 40px}
+    iframe{width:100%;max-width:900px;height:calc(100vh - 150px);min-height:600px;border:1px solid var(--border);border-radius:6px;background:#fff}
+    .note{margin-top:16px;font-size:.72rem;color:var(--muted);text-align:center}
+    .note a{color:var(--accent)}
+    @media(max-width:600px){header{padding:16px 20px}}
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">JK</a>
+    <span class="title">Venkata Sai Jitin Koppolu — Resume</span>
+    <div class="actions">
+      <a class="btn btn-primary" href="resume.pdf" download="Venkata_Koppolu_Resume.pdf">Download PDF</a>
+      <a class="btn btn-outline" href="index.html">← Portfolio</a>
+    </div>
+  </header>
+  <main>
+    <iframe src="resume.pdf#view=FitH" title="Resume PDF"></iframe>
+    <p class="note">Resume not showing (common on phones)? <a href="resume.pdf">Open the PDF directly</a>.</p>
+  </main>
+</body>
+</html>

@@ -133,7 +133,7 @@
       font-size: clamp(3rem, 7vw, 6rem);
       line-height: 1;
       letter-spacing: -0.03em;
-      margin-bottom: 8px;
+      margin-bottom: 32px;
       opacity: 0;
       animation: fadeUp 0.6s ease forwards 0.35s;
     }
@@ -623,6 +623,8 @@
       <li><a href="#projects">Projects</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#education">Education</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="resume.html">Resume</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -631,31 +633,13 @@
   <section id="hero">
     <p class="hero-tag">// Available for internships & opportunities</p>
     <h1 class="hero-name">Venkata Sai<br/><span>Jitin</span> Koppolu</h1>
-    <p class="hero-sub">CS Student · Builder · Problem Solver</p>
     <p class="hero-desc">
       Computer Science student at Arizona State University with a 4.0 GPA, building real-world systems at the intersection of machine learning, full-stack development, and scalable infrastructure.
     </p>
     <div class="hero-cta">
       <a href="#projects" class="btn btn-primary">View Projects →</a>
+      <a href="resume.html" class="btn btn-outline">Resume</a>
       <a href="mailto:vkoppol1@asu.edu" class="btn btn-outline">Get in Touch</a>
-    </div>
-    <div class="hero-stats">
-      <div>
-        <div class="stat-num">4.0</div>
-        <div class="stat-label">GPA</div>
-      </div>
-      <div>
-        <div class="stat-num">3</div>
-        <div class="stat-label">Projects</div>
-      </div>
-      <div>
-        <div class="stat-num">22k+</div>
-        <div class="stat-label">Lines of Code</div>
-      </div>
-      <div>
-        <div class="stat-num">~10</div>
-        <div class="stat-label">Countries Reached</div>
-      </div>
     </div>
   </section>
 
@@ -670,54 +654,58 @@
     <div class="projects-grid">
 
       <div class="project-card fade-in">
-        <div class="project-num">PROJECT_01 · 2026 – PRESENT</div>
-        <h3 class="project-title">Predictive Crowd Flow & Crush Analytics</h3>
+        <div class="project-num">PROJECT_01 · JAN 2026 – PRESENT</div>
+        <h3 class="project-title">Predictive Crowd Flow &amp; Crush Analytics</h3>
         <p class="project-desc">Real-time crowd monitoring and crush prediction system built for the Scottsdale Fire Department.</p>
         <ul class="project-highlights">
-          <li>CSRNet-based crowd counting model with TypeScript dashboard for real-time alerting</li>
-          <li>~60% reduction in mean absolute error through multi-dataset optimization</li>
-          <li>Sub-1.5s latency via Docker + ONNX Runtime containerized inference pipeline</li>
+          <li>CSRNet architecture with a VGG-16 feature extractor frontend and dilated CNN backend</li>
+          <li>Multi-camera inference pipelines (PyTorch, OpenCV, CUDA) processing 1080p streams at 30 FPS, targeting sub-1-second latency</li>
+          <li>Live dashboard updating every 2–5 seconds with ≤15% error margin, dispatching automated alerts when density exceeds safety thresholds</li>
+          <li>Supports 3+ simultaneous camera streams under 80% CPU and 90% GPU utilization</li>
         </ul>
         <div class="tech-stack">
           <span class="tech-tag">Python</span>
           <span class="tech-tag">PyTorch</span>
-          <span class="tech-tag">ONNX</span>
-          <span class="tech-tag">TypeScript</span>
           <span class="tech-tag">OpenCV</span>
-          <span class="tech-tag">Docker</span>
+          <span class="tech-tag">CUDA</span>
+          <span class="tech-tag">CSRNet</span>
+          <span class="tech-tag">VGG-16</span>
         </div>
       </div>
 
       <div class="project-card fade-in">
-        <div class="project-num">PROJECT_02 · JAN – APR 2026</div>
-        <h3 class="project-title">Secure Academic Discussion Platform</h3>
-        <p class="project-desc">Full-stack role-based Q&A platform supporting student, staff, and admin workflows across 116 classes.</p>
+        <div class="project-num">PROJECT_02 · JAN – MAY 2026</div>
+        <h3 class="project-title">Student Discussion System</h3>
+        <p class="project-desc">Role-based educational discussion platform for Admin, Staff, and Student users, built on a strict Java/SQL MVC architecture.</p>
         <ul class="project-highlights">
-          <li>22,000+ lines of Java/JavaFX across multi-role authentication flows</li>
-          <li>FSM-based input validation eliminating invalid submissions in integration testing</li>
-          <li>20 JUnit test suites covering 4,200+ lines across auth, moderation, and grading</li>
+          <li>Led weekly Agile/Scrum standups and managed sprint backlogs in Jira/Taiga across a 5-person team</li>
+          <li>Authored 50+ automated JUnit tests validating 100% of core CRUD operations and password authentication</li>
+          <li>Wrote extensive Javadoc and 15 UML architectural models (Astah) during iterative code reviews</li>
         </ul>
         <div class="tech-stack">
           <span class="tech-tag">Java</span>
-          <span class="tech-tag">JavaFX</span>
           <span class="tech-tag">SQL</span>
           <span class="tech-tag">JUnit</span>
+          <span class="tech-tag">MVC</span>
+          <span class="tech-tag">Jira</span>
+          <span class="tech-tag">UML</span>
         </div>
       </div>
 
       <div class="project-card fade-in">
-        <div class="project-num">PROJECT_03 · APR 2023 – JAN 2025</div>
-        <h3 class="project-title">A-Level Study Hub</h3>
-        <p class="project-desc">A collaborative exam preparation platform for A-Level students across South and Southeast Asia.</p>
+        <div class="project-num">PROJECT_03 · MAY – DEC 2025</div>
+        <h3 class="project-title">NLP Model & Cross-Lingual Data Engineering</h3>
+        <p class="project-desc">Adapting multilingual NLP models to under-resourced languages through automated data curation and benchmarking.</p>
         <ul class="project-highlights">
-          <li>Responsive frontend built with a 5-person team</li>
-          <li>Curated solved past papers verified with instructors for accuracy</li>
-          <li>Reached students across ~10 countries internationally</li>
+          <li>Built a Python pipeline using translation APIs to convert the 1,600-review English OpSpam corpus into Telugu</li>
+          <li>Assisted in fine-tuning mBERT with PyTorch, reaching 79.1% accuracy on the translated dataset</li>
+          <li>Benchmarked transfer learning, zero-shot (61.6% accuracy), and mixed-language training setups</li>
         </ul>
         <div class="tech-stack">
-          <span class="tech-tag">HTML</span>
-          <span class="tech-tag">CSS</span>
-          <span class="tech-tag">JavaScript</span>
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">PyTorch</span>
+          <span class="tech-tag">mBERT</span>
+          <span class="tech-tag">NLP</span>
         </div>
       </div>
 
@@ -739,40 +727,47 @@
           <span class="skill-pill">Java</span>
           <span class="skill-pill">Python</span>
           <span class="skill-pill">C/C++</span>
-          <span class="skill-pill">SQL</span>
+          <span class="skill-pill">SQL (Postgres)</span>
           <span class="skill-pill">JavaScript</span>
           <span class="skill-pill">TypeScript</span>
         </div>
       </div>
       <div class="skill-group fade-in">
-        <div class="skill-group-title">Frameworks & Libraries</div>
+        <div class="skill-group-title">Computer Vision</div>
+        <div class="skill-pills">
+          <span class="skill-pill">OpenCV</span>
+          <span class="skill-pill">Object Detection (YOLO)</span>
+          <span class="skill-pill">Density Estimation (CSRNet, VGG-16)</span>
+        </div>
+      </div>
+      <div class="skill-group fade-in">
+        <div class="skill-group-title">Machine Learning & NLP</div>
         <div class="skill-pills">
           <span class="skill-pill">PyTorch</span>
-          <span class="skill-pill">TensorFlow</span>
-          <span class="skill-pill">OpenCV</span>
-          <span class="skill-pill">JavaFX</span>
-          <span class="skill-pill">JUnit</span>
-          <span class="skill-pill">Keras</span>
+          <span class="skill-pill">TensorFlow/Keras</span>
+          <span class="skill-pill">Hugging Face Transformers</span>
+          <span class="skill-pill">NLP (mBERT)</span>
         </div>
       </div>
       <div class="skill-group fade-in">
-        <div class="skill-group-title">Dev Tools & Infra</div>
+        <div class="skill-group-title">Model Deployment & Edge AI</div>
+        <div class="skill-pills">
+          <span class="skill-pill">ONNX Runtime</span>
+          <span class="skill-pill">CUDA</span>
+          <span class="skill-pill">Docker</span>
+          <span class="skill-pill">Linux</span>
+        </div>
+      </div>
+      <div class="skill-group fade-in">
+        <div class="skill-group-title">Dev Tools & Methodologies</div>
         <div class="skill-pills">
           <span class="skill-pill">Git</span>
-          <span class="skill-pill">Docker</span>
+          <span class="skill-pill">GitHub</span>
           <span class="skill-pill">AWS</span>
-          <span class="skill-pill">Linux</span>
-          <span class="skill-pill">CUDA</span>
-          <span class="skill-pill">ONNX Runtime</span>
           <span class="skill-pill">MATLAB</span>
-        </div>
-      </div>
-      <div class="skill-group fade-in">
-        <div class="skill-group-title">Methodologies</div>
-        <div class="skill-pills">
           <span class="skill-pill">Agile/Scrum</span>
-          <span class="skill-pill">REST APIs</span>
           <span class="skill-pill">CI/CD</span>
+          <span class="skill-pill">REST APIs</span>
         </div>
       </div>
     </div>
@@ -792,11 +787,26 @@
         <div class="edu-degree">B.S. in Computer Science · Minor in Mathematics</div>
         <div class="edu-badges">
           <span class="badge badge-gpa">GPA: 4.0 / 4.0</span>
-          <span class="badge badge-deans">Dean's List: Spring 2025</span>
-          <span class="badge badge-deans">Dean's List: Fall 2025</span>
+          <span class="badge badge-deans">Dean's List: All Semesters</span>
         </div>
       </div>
       <div class="edu-date">Expected Dec 2027</div>
+    </div>
+
+    <div class="edu-card fade-in" style="margin-top:24px;">
+      <div>
+        <div class="skill-group-title" style="border:none;padding:0;margin-bottom:12px;">Awards</div>
+        <div class="edu-badges">
+          <span class="badge badge-gpa">NAMU Scholarship</span>
+          <span class="badge badge-deans">Dean's List (All Semesters)</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-title" style="border:none;padding:0;margin-bottom:12px;">Activities</div>
+        <div class="edu-badges">
+          <span class="badge badge-deans">EPICS (Engineering Projects in Community Service)</span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -811,14 +821,16 @@
     <div class="exp-card fade-in">
       <div class="exp-header">
         <div>
-          <div class="exp-role">Volunteer Teaching Assistant</div>
-          <div class="exp-company">Cambridge International School</div>
+          <div class="exp-role">Instructional Assistant & Grader</div>
+          <div class="exp-company">Arizona State University · Tempe, AZ</div>
         </div>
-        <div class="exp-date">June 2022 – May 2024</div>
+        <div class="exp-date">Aug 2026 – Present</div>
       </div>
       <ul class="exp-points">
-        <li>Tutored and mentored ~50 students across A-Level IT, Mathematics, Chemistry, and Physics</li>
-        <li>Collaborated with instructors to support lesson delivery and explain technical concepts in one-on-one and group settings</li>
+        <li>Facilitated mathematical comprehension for 300+ students across 3 core courses (Calculus I, Statistics, College Algebra) through active in-class support and clear explanations of complex concepts</li>
+        <li>Improved student problem-solving by holding 4 hours of individualized office hours weekly</li>
+        <li>Evaluated 10+ assignments and exams per week with strict 48-hour turnaround, applying standardized grading rubrics</li>
+        <li>Collaborate directly with professors and students to address questions, communicate course expectations, and support effective instruction</li>
       </ul>
     </div>
   </section>
@@ -835,6 +847,10 @@
       <a class="contact-link" href="mailto:vkoppol1@asu.edu">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
         vkoppol1@asu.edu
+      </a>
+      <a class="contact-link" href="resume.html">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>
+        Resume
       </a>
       <a class="contact-link" href="https://linkedin.com/in/venkata-sai-jitin-koppolu" target="_blank">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
