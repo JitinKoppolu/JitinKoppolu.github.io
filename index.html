@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jitin Koppolu, Computer Science at ASU</title>
+  <meta name="description" content="Portfolio of Venkata Sai Jitin Koppolu, a Computer Science student at Arizona State University working on machine learning, backend, and full-stack projects."/>
+  <meta property="og:title" content="Jitin Koppolu, Computer Science at ASU"/>
+  <meta property="og:description" content="Machine learning, backend, and full-stack projects by a Computer Science student at Arizona State University."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://jitinkoppolu.github.io/"/>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238c1d40'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-weight='700' font-size='16' text-anchor='middle' fill='white'%3EJK%3C/text%3E%3C/svg%3E"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ink: #1f1f1f;
+      --quiet: #5c5c5c;
+      --line: #d6d6d6;
+      --accent: #8c1d40;  /* ASU maroon */
+      --side: 220px;      /* width of the left column */
+      --gap: 48px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .page { max-width: 1080px; margin: 0 auto; padding: 0 40px; }
+
+    a { color: var(--accent); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    .nb { white-space: nowrap; }
+
+    /* Top menu */
+    nav { display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 28px 0; }
+    nav a { color: var(--ink); text-decoration: none; padding: 6px 0; }
+    nav a:hover { color: var(--accent); text-decoration: underline; }
+
+    /* Intro */
+    header { padding: 72px 0 96px; }
+    h1 {
+      font-size: clamp(2.5rem, 7.2vw, 4.75rem);
+      line-height: 1.02;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      color: var(--accent);
+      margin-bottom: 32px;
+      text-wrap: balance;
+    }
+    .intro { font-size: clamp(1.2rem, 2.2vw, 1.45rem); line-height: 1.5; max-width: 780px; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 32px; }
+
+    /* Sections */
+    section { border-top: 1px solid var(--line); padding: 56px 0 88px; }
+    h2 { font-size: 2rem; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 40px; }
+    h3 { font-size: 1.3rem; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+
+    /* Projects and jobs: details on the left, story on the right */
+    .project {
+      display: grid;
+      grid-template-columns: var(--side) minmax(0, 1fr);
+      grid-template-areas: "meta title" "meta body";
+      grid-template-rows: auto 1fr;
+      column-gap: var(--gap);
+    }
+    .project + .project { margin-top: 72px; }
+    .project h3 { grid-area: title; margin-bottom: 10px; }
+    .meta { grid-area: meta; font-size: 0.9375rem; line-height: 1.5; color: var(--quiet); padding-top: 3px; }
+    .meta p + p { margin-top: 10px; }
+    .meta p:first-child { color: var(--ink); }
+    .body { grid-area: body; }
+    .summary, .body ul { max-width: 660px; }
+    .body ul { margin-top: 16px; padding-left: 1.1em; }
+    .body li + li { margin-top: 7px; }
+    .body li::marker { color: var(--quiet); }
+
+    .major + .project { margin-top: 96px; }
+    .major h3 { font-size: 1.75rem; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .major .meta { padding-top: 8px; }
+    .major .summary { font-size: 1.1875rem; line-height: 1.5; }
+
+    figure { margin-top: 32px; }
+    figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+    .chart { max-width: 660px; }
+    figcaption { margin-top: 10px; max-width: 660px; font-size: 0.9375rem; line-height: 1.5; color: var(--quiet); }
+
+    /* Skills, courses, awards */
+    dl { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); gap: 18px var(--gap); }
+    dt { font-weight: 600; line-height: 1.4; padding-top: 2px; }
+    dd { max-width: 660px; }
+    .degree { margin-bottom: 40px; }
+
+    footer { border-top: 1px solid var(--line); padding: 56px 0 72px; }
+    footer p { font-size: 1.2rem; max-width: 660px; }
+
+    @media (max-width: 760px) {
+      .page { padding: 0 22px; }
+      nav { gap: 0 clamp(10px, 3.4vw, 22px); padding: 16px 0; font-size: clamp(0.8125rem, 3.7vw, 0.9375rem); }
+      header { padding: 40px 0 64px; }
+      section { padding: 40px 0 64px; }
+      h2 { margin-bottom: 28px; }
+      .project { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "body" "meta"; }
+      .project + .project, .major + .project { margin-top: 56px; }
+      .meta, .major .meta { padding-top: 18px; }
+      .meta p + p { margin-top: 4px; }
+      .major h3 { font-size: 1.5rem; }
+      .major .summary { font-size: 1.0625rem; line-height: 1.6; }
+      dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+      dd + dt { margin-top: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="resume.html">Resume</a>
+    </nav>
+
+    <header>
+      <h1>Venkata Sai Jitin Koppolu</h1>
+      <p class="intro">I’m Jitin, a computer science student at Arizona State University looking for internships and <span class="nb">co-ops</span>. Right now I’m co-leading prototyping on a crowd-safety dashboard for the Scottsdale Fire Department.</p>
+      <div class="links">
+        <a href="resume.html">Resume</a>
+        <a href="https://github.com/JitinKoppolu">GitHub</a>
+        <a href="https://linkedin.com/in/venkata-sai-jitin-koppolu">LinkedIn</a>
+        <a href="mailto:vkoppol1@asu.edu">vkoppol1@asu.edu</a>
+      </div>
+    </header>
+
+    <main>
+    <section id="projects">
+      <h2>Projects</h2>
+      <article class="project major">
+        <h3>VenuePulse: <span class="nb">Real-Time</span> Crowd Monitoring</h3>
+        <div class="meta">
+          <p>Jan 2026 to present</p>
+          <p>Python, TensorFlow, ONNX Runtime, Docker, FFmpeg, MediaMTX, React, TypeScript</p>
+        </div>
+        <div class="body">
+          <p class="summary">Crowd-safety dashboard for the Scottsdale Fire Department, with live people counts, density heatmaps, and automated alerts across multiple cameras. I co-lead prototyping on a 7-person ASU EPICS team.</p>
+          <ul>
+            <li>Built a load-testing framework that simulates up to 8 live cameras and scored 2,800+ predictions against ground truth, with 98%+ of video frames matched to the right record</li>
+            <li>Benchmarked 8 configurations and showed that 4 cameras stay within the <span class="nb">5-second</span> update target</li>
+            <li>Traced the camera limit to CPU inference, where latency rose from 1.3 s to 5.0 s at 8 cameras</li>
+            <li>Helped cut crowd-count error to <span class="nb">one-third</span> of the team’s first model by comparing models including STEERER and APGCC</li>
+            <li>Retrained a CSRNet crowd-density model on the ShanghaiTech dataset and exported it to ONNX</li>
+            <li>Built the dashboard’s alerts component, which warns operators when a crowd count passes a preset limit</li>
+          </ul>
+          <figure>
+            <a href="venuepulse-dashboard.jpg"><img src="venuepulse-dashboard.jpg" width="1485" height="594" loading="lazy" alt="VenuePulse dashboard: a street camera view with a dot on each detected person, next to a satellite map showing the same people from above"/></a>
+            <figcaption>Our team’s dashboard running on a camera feed of Shibuya Crossing in Tokyo. Dots mark detected people, both in the camera view and on the map. Map data: GSI Japan, OpenStreetMap contributors.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="project major">
+        <h3>Student Discussion System</h3>
+        <div class="meta">
+          <p>Jan to May 2026</p>
+          <p>Java, JavaFX, H2 SQL, JUnit 5, MVC, UML</p>
+          <p><a href="https://github.com/JitinKoppolu/Student-Discussion-System" aria-label="Student Discussion System: code on GitHub">Code on GitHub</a></p>
+        </div>
+        <div class="body">
+          <p class="summary">Classroom discussion app for students, staff, and admins. Our 5-person team extended a starter JavaFX app from the professor.</p>
+          <ul>
+            <li>Built rubric grading end to end: SQL schema and queries, JavaFX screens, and <span class="nb">per-criterion</span> scoring</li>
+            <li>Built private feedback, so staff can comment on a post or reply and users can read it in an inbox</li>
+            <li>Wrote 15+ SQL data-access methods using parameterized queries and expiring invitation codes</li>
+            <li>Wrote 34 test cases across 7 suites, covering login, rubrics, grading, and validation</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="project major">
+        <h3>Cross-Lingual Fake Review Detection</h3>
+        <div class="meta">
+          <p>May to Dec 2025</p>
+          <p>Python, PyTorch, mBERT, Google Cloud Translation API, Colab</p>
+        </div>
+        <div class="body">
+          <p class="summary">Research project testing whether BERT models can still spot fake hotel reviews after translation into Telugu. I assisted with the data, setup, and experiments.</p>
+          <ul>
+            <li>Built a balanced 1,600-review Telugu dataset by scripting translation of the English OpSpam benchmark</li>
+            <li>Helped reproduce a published BERT baseline to within one point of its 86.2% accuracy</li>
+            <li>Helped raise mBERT accuracy on Telugu reviews from 61.6% to 79.1% by testing 7 English/Telugu training mixes</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="project ">
+        <h3>Airport Tram Controller</h3>
+        <div class="meta">
+          <p>Oct to Dec 2025</p>
+          <p>Digital logic, finite state machines, Boolean algebra, Digital (simulator)</p>
+          <p><a href="https://github.com/JitinKoppolu/airport-tram-fsm-controller" aria-label="Airport Tram Controller: code on GitHub">Code on GitHub</a></p>
+        </div>
+        <div class="body">
+          <p class="summary">Digital logic circuit that moves a simulated tram around 16 airport gates and shows the current gate on a hex display.</p>
+          <ul>
+            <li>Designed an 8-state Moore finite state machine and derived its minimized Boolean equations</li>
+            <li>Built the position tracker from smaller parts, including a 4-bit ALU, adders, multiplexers, and a register</li>
+            <li>Compared Moore and Mealy designs on comfort, cost, responsiveness, maintainability, and effort, and chose Moore for its predictable behavior</li>
+          </ul>
+          <figure>
+            <a href="tram-schematic.png"><img src="tram-schematic.png" width="1170" height="711" loading="lazy" alt="Digital logic schematic of the tram controller: three D flip-flops, their next-state gates, a 4-bit ALU, a register, and a hex display"/></a>
+            <figcaption>The full circuit. The flip-flops and gates choose the next state, and the ALU and register at the top track the tram’s position.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="project ">
+        <h3>College Admissions Regression Analysis</h3>
+        <div class="meta">
+          <p>Sep to Dec 2026</p>
+          <p>Python, scikit-learn, pandas, statsmodels, Jupyter</p>
+          <p><a href="https://github.com/JitinKoppolu/college-admissions-regression-analysis" aria-label="College Admissions Regression Analysis: code on GitHub">Code on GitHub</a></p>
+        </div>
+        <div class="body">
+          <p class="summary">Predicts how many applications a college receives, using a public dataset of 777 colleges.</p>
+          <ul>
+            <li>Compared OLS, Ridge, Lasso, and Random Forest models across 100 random train/test splits</li>
+            <li>Tuned Ridge and Lasso with 10-fold cross-validation</li>
+            <li>Found that log-transforming skewed data improved typical prediction error far more than regularization did</li>
+          </ul>
+          <figure class="chart">
+            <a href="admissions-chart.png"><img src="admissions-chart.png" width="2000" height="1050" loading="lazy" alt="Bar chart of median percentage error. OLS, Ridge, and Lasso: 37.4, 37.1, and 36.5 percent on original data; 23.7, 23.8, and 24.1 percent after the log transform. Random Forest: 24.7 percent."/></a>
+            <figcaption>The log transform cut OLS error from 37.4% to 23.7%. These runs leave out accepted and enrolled student counts, which a college only knows after applications arrive.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="project ">
+        <h3>Maze Navigation Robot</h3>
+        <div class="meta">
+          <p>Mar to May 2025</p>
+          <p>MATLAB, LEGO EV3</p>
+          <p><a href="https://github.com/JitinKoppolu/Project-Spyn-Maze-Navigation-Robot" aria-label="Maze Navigation Robot: code on GitHub">Code on GitHub</a></p>
+        </div>
+        <div class="body">
+          <p class="summary">LEGO EV3 robot that uses its sensors to find its way through a maze. Built as a team course project.</p>
+          <ul>
+            <li>Wrote all of the MATLAB control code for the robot</li>
+            <li>Used ultrasonic and touch sensors to choose turns, and a color sensor to trigger stops</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <article class="project">
+        <h3>Instructional Aide</h3>
+        <div class="meta">
+          <p>Aug 2026 to present</p>
+          <p>Tempe, AZ</p>
+        </div>
+        <div class="body">
+          <p class="summary">Arizona State University, School of Mathematical and Statistical Sciences</p>
+          <ul>
+            <li>Support 300+ students across Calculus I, Statistics, and College Algebra through in-class help and 4 hours of weekly office hours, working through problems <span class="nb">one-on-one</span></li>
+            <li>Return feedback on 10+ assignments and exams per week within 48 hours, grading in Gradescope and Canvas with standardized rubrics</li>
+            <li>Uphold academic integrity by proctoring 10+ in-person exams in 3+ courses</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <article class="project degree">
+        <h3>Arizona State University</h3>
+        <div class="meta"><p>Expected Dec 2027</p></div>
+        <div class="body">
+          <p class="summary">B.S. in Computer Science, minor in Mathematics. GPA 4.0/4.0.</p>
+        </div>
+      </article>
+      <dl>
+        <dt>Computer science courses</dt>
+        <dd>Data Structures &amp; Algorithms, Operating Systems, Software Engineering, Foundations of Machine Learning, Natural Language Processing, Database Management, Object-Oriented Programming &amp; Data Structures, Principles of Programming Languages, Theoretical Computer Science, Computer Organization &amp; Assembly, Digital Design Fundamentals, Intro to Programming Languages, Principles of Programming</dd>
+        <dt>Math and data science courses</dt>
+        <dd>Predictive Analytics, Math Tools for Data Science, Probability &amp; Statistics for Engineers, Applied Statistics, Applied Linear Algebra, Discrete Mathematics, Calculus for Engineers I–III</dd>
+        <dt>Awards</dt>
+        <dd>NAMU Scholarship, Dean’s List (All Semesters)</dd>
+        <dt>Activities</dt>
+        <dd>EPICS (Engineering Projects in Community Service)</dd>
+      </dl>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <dl>
+        <dt>Languages</dt>
+        <dd>Python, Java, C/C++, SQL (PostgreSQL, H2), JavaScript, TypeScript, MATLAB</dd>
+        <dt>Machine learning and NLP</dt>
+        <dd>PyTorch, TensorFlow/Keras, Hugging Face (BERT/mBERT), scikit-learn, pandas, NumPy</dd>
+        <dt>Computer vision</dt>
+        <dd>OpenCV, YOLO, CSRNet, CUDA</dd>
+        <dt>Backend and deployment</dt>
+        <dd>FastAPI, REST APIs, ONNX Runtime, Docker, Linux, FFmpeg/MediaMTX (RTSP)</dd>
+        <dt>Frontend and tools</dt>
+        <dd>React, JavaFX, JUnit 5, Git/GitHub, GitHub Actions (CI/CD), Google Colab, Agile/Scrum, Claude Code, Codex</dd>
+        <dt>Hardware</dt>
+        <dd>Digital logic design, finite state machines, Boolean algebra, Digital (logic simulator)</dd>
+      </dl>
+    </section>
+    </main>
+
+    <footer id="contact">
+      <p>The best way to reach me is email.</p>
+      <div class="links">
+        <a href="resume.html">Resume</a>
+        <a href="https://github.com/JitinKoppolu">GitHub</a>
+        <a href="https://linkedin.com/in/venkata-sai-jitin-koppolu">LinkedIn</a>
+        <a href="mailto:vkoppol1@asu.edu">vkoppol1@asu.edu</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
